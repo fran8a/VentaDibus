@@ -1,6 +1,6 @@
 # VentaDibus - Sistema de Venta de Dibujos de Mascotas
 
-Plataforma web para la venta de dibujos personalizados de mascotas con autenticación mediante Google OAuth.
+Sitio de retratos personalizados de mascotas. El frontend estático muestra la galería local y permite consultar encargos por WhatsApp.
 
 ## Estructura del Proyecto
 
@@ -10,7 +10,8 @@ ventaDibus/
 │   ├── src/
 │   │   ├── components/    # Componentes reutilizables (Sidebar)
 │   │   ├── pages/         # Páginas principales
-│   │   ├── context/       # Context API (AuthContext)
+│   │   ├── data/          # Catálogo de dibujos
+│   │   ├── services/      # Referencia de las integraciones desactivadas
 │   │   └── assets/        # Imágenes y recursos estáticos
 │   ├── public/            # Archivos públicos
 │   └── package.json
@@ -39,7 +40,11 @@ npm run dev
 
 El frontend estará disponible en `http://localhost:5173`
 
-### Backend
+Para Vercel, la raíz del proyecto es `frontend`, el preset es Vite y `npm run build` genera `dist`. El frontend no requiere variables de entorno. `vercel.json` permite abrir las rutas de React directamente.
+
+Guardá una imagen por publicación en `frontend/public/images/` y agregá su ruta `/images/…`, la descripción alternativa y el enlace de la publicación en `frontend/src/data/drawings.ts`. Ordená las entradas de más reciente a más antigua. Inicio muestra las primeras tres y Dibujos muestra el catálogo completo.
+
+### Backend (ejecución independiente)
 
 ```bash
 cd backend
@@ -55,18 +60,13 @@ python main.py
 backend  `http://localhost:8000`
 
 
-## 🔐 Autenticación
-
-El sistema utiliza Google OAuth 2.0 con la librería `@react-oauth/google` para el login seguro de usuarios.
-
 ## 🛠️ Tecnologías
 
 **Frontend:**
-- React 18
+- React 19
 - TypeScript
 - Vite
 - React Router DOM
-- @react-oauth/google
 
 **Backend:**
 - Python 3.13

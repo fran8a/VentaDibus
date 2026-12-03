@@ -1,44 +1,22 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-export const STATIC_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/api\/?$/, '');
-
-export const resolveMediaUrl = (pathOrUrl: string): string => {
-  if (/^https?:\/\//i.test(pathOrUrl)) {
-    return pathOrUrl;
-  }
-
-  if (pathOrUrl.startsWith('/')) {
-    return `${STATIC_BASE_URL}${pathOrUrl}`;
-  }
-
-  return `${STATIC_BASE_URL}/${pathOrUrl}`;
-};
-
+// Servicios conservados como referencia. El frontend estático no importa este módulo.
 export const apiFetch = async (
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<Response> => {
-  const url = `${API_BASE_URL}${endpoint}`;
-  
-  const config: RequestInit = {
-    ...options,
-    headers: {
-      ...options.headers,
-    },
-  };
-
-  return fetch(url, config);
+  // Antes: return fetch(`${API_BASE_URL}${endpoint}`, options);
+  throw new Error(`API desactivada: ${options.method ?? 'GET'} ${endpoint}`);
 };
 
 export const authenticatedFetch = async (
   endpoint: string,
   token: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<Response> => {
   return apiFetch(endpoint, {
     ...options,
     headers: {
       ...options.headers,
-      'Authorization': `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
 };

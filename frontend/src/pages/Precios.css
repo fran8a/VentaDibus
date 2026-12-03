@@ -271,12 +271,22 @@
 }
 
 .frame-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  width: 0;
-  height: 0;
+  cursor: pointer;
+}
+
+.frame-switch input:focus-visible + .frame-switch-slider {
+  outline: 2px solid #75584a;
+  outline-offset: 3px;
 }
 
 .frame-switch-slider {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   background-color: #d5c2b1;

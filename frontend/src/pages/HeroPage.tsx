@@ -1,30 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { type Drawing, getAllDrawings, resolveMediaUrl } from '../services';
+import { drawings } from '../data/drawings';
 import './HeroPage.css';
 
+const galleryPreview = drawings.slice(0, 3);
+
 const HeroPage = () => {
-  const [galleryPreview, setGalleryPreview] = useState<Drawing[] | null>(null);
-  const [isGalleryLoading, setIsGalleryLoading] = useState(true);
-
-  useEffect(() => {
-    const loadHeroData = async () => {
-      try {
-        const drawings = await getAllDrawings();
-        const firstThree = drawings.slice(0, 3);
-        setGalleryPreview(firstThree.length > 0 ? firstThree : null);
-      } catch (error) {
-        console.error('Error loading hero gallery preview:', error);
-        setGalleryPreview(null);
-      } finally {
-        setIsGalleryLoading(false);
-      }
-    };
-
-    // Esta unica llamada cumple warm-up del backend y preview de Home.
-    void loadHeroData();
-  }, []);
-
   const featuredImage = '/retratoDestacado.jpg';
 
   return (
@@ -53,7 +33,7 @@ const HeroPage = () => {
         </article>
         <article className="hero-stat-card">
           <p className="hero-stat-value">5</p>
-          <p className="hero-stat-label">Anos de Experiencia</p>
+          <p className="hero-stat-label">Años de experiencia</p>
         </article>
         <article className="hero-stat-card">
           <p className="hero-stat-value">+10</p>
@@ -61,36 +41,22 @@ const HeroPage = () => {
         </article>
       </section>
 
-      {(isGalleryLoading || galleryPreview) && (
-        <section className="hero-gallery-preview" aria-label="Galeria destacada">
+      {galleryPreview.length > 0 && (
+        <section className="hero-gallery-preview" aria-label="Galería destacada">
           <div className="hero-gallery-header">
-            <h2 className="hero-gallery-title">Primeros retratos de la galeria</h2>
+            <h2 className="hero-gallery-title">Retratos de la galería</h2>
             <Link to="/dibujos" className="hero-gallery-link">
               Ver todos los retratos &rarr;
             </Link>
           </div>
 
-          {isGalleryLoading ? (
-            <div className="hero-gallery-grid" aria-live="polite" aria-busy="true">
-              <article className="hero-gallery-card hero-gallery-card-skeleton" aria-hidden="true" />
-              <article className="hero-gallery-card hero-gallery-card-skeleton" aria-hidden="true" />
-              <article className="hero-gallery-card hero-gallery-card-skeleton" aria-hidden="true" />
-            </div>
-          ) : (
-            galleryPreview && (
-              <div className="hero-gallery-grid">
-                {galleryPreview.map((drawing) => (
-                  <article key={drawing.id} className="hero-gallery-card">
-                    <img
-                      src={resolveMediaUrl(drawing.image_url)}
-                      alt={`Retrato ${drawing.id}`}
-                      className="hero-gallery-image"
-                    />
-                  </article>
-                ))}
-              </div>
-            )
-          )}
+          <div className="hero-gallery-grid">
+            {galleryPreview.map((drawing) => (
+              <article key={drawing.postUrl} className="hero-gallery-card">
+                <img src={drawing.image} alt={drawing.alt} className="hero-gallery-image" loading="lazy" />
+              </article>
+            ))}
+          </div>
         </section>
       )}
 

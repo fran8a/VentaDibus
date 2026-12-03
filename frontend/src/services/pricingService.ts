@@ -56,7 +56,7 @@ export const updatePricing = async (
 
         if (body && body.detail) {
           const parts = Array.isArray(body.detail)
-            ? body.detail.map((d: any) => `${d.loc?.join('.') || d.loc}: ${d.msg || JSON.stringify(d)}`)
+            ? body.detail.map((d: { loc?: (string | number)[]; msg?: string }) => `${d.loc?.join('.') || d.loc}: ${d.msg || JSON.stringify(d)}`)
             : [JSON.stringify(body.detail)];
           throw new Error(`Error 422 Unprocessable Content: ${parts.join(' | ')}`);
         }

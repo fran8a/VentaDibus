@@ -1,7 +1,5 @@
-// Exportar todo de forma centralizada
+// Servicios del backend conservados como referencia.
 export * from './api';
-export * from './authService';
 export * from './drawingsService';
 export * from './pricingService';
-export * from './testimonialService';
 export * from './ordersService';
